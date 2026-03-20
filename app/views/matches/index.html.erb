@@ -1,0 +1,18 @@
+<h1>All Matches</h1>
+
+<table border="1" cellpadding="10">
+  <tr>
+    <th>Winner</th>
+    <th>Loser</th>
+    <th>Date</th>
+  </tr>
+
+  <% @matches.each do |match| %>
+    <tr>
+      <td><%= match.winner.name %></td>
+      <td><%= match.loser.name %></td>
+      <td><%= match.created_at.strftime("%d %b %Y %H:%M") %></td>
+    </tr>
+  <% end %>
+</table>
+<%= link_to "Back", players_path %>

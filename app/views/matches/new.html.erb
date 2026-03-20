@@ -1,0 +1,17 @@
+<h1>Create Match</h1>
+
+<%= form_with model: @match do |f| %>
+  <div>
+    <%= f.label :winner_id, "Winner" %>
+    <%= f.select :winner_id, @players.map { |p| [p.name, p.id] } %>
+  </div>
+
+  <div>
+    <%= f.label :loser_id, "Loser" %>
+    <%= f.select :loser_id, @players.map { |p| [p.name, p.id] } %>
+  </div>
+
+  <%= f.submit "Save Match" %>
+<% end %>
+
+<%= link_to "Back", players_path %>

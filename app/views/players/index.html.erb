@@ -1,0 +1,19 @@
+<h1>Players</h1>
+
+<%= link_to "Add Player", new_player_path %>
+
+<table border="1" cellpadding="10">
+  <tr>
+    <th>Name</th>
+    <th>Actions</th>
+  </tr>
+
+  <% @players.each do |player| %>
+    <tr>
+      <td><%= player.name %></td>
+      <td>
+        <%= button_to "Delete", player_path(player), method: :delete %>
+      </td>
+    </tr>
+  <% end %>
+</table>
